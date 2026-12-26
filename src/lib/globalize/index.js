@@ -200,9 +200,16 @@ function loadTranslation(translations, lang) {
         });
 
         if (!filtered.length) {
+            // Use a regional translation if it is the only one for the language (e.g. bg -> bg-bg)
             filtered = translations.filter(function (t) {
-                return normalizeLocaleName(t.lang) === FALLBACK_CULTURE;
+                return normalizeLocaleName(t.lang).replace(/-.*/, '') === lang;
             });
+
+            if (filtered.length !== 1) {
+                filtered = translations.filter(function (t) {
+                    return normalizeLocaleName(t.lang) === FALLBACK_CULTURE;
+                });
+            }
         }
     }
 
